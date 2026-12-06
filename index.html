@@ -321,5 +321,11 @@ PLATILLOS.forEach(function(it){
   $('zig').appendChild(el);
 });
 </script>
+<link rel="manifest" href="/manifest.json">
+<script>
+  if (typeof navigator.serviceWorker !== 'undefined') {
+    navigator.serviceWorker.register('pwabuilder-sw.js');
+  }
+</script>
 </body>
 </html>
