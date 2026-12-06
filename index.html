@@ -10,15 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&family=Montserrat:wght@200;300&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000; --gold:#ffd166; --gold-2:#f5b942; --gold-dim:rgba(255,209,102,.35);
-  --ink:#f6efdc; --muted:#b9ad8c;
+  --bg:#020b34; --gold:#ffd166; --gold-2:#f5b942; --gold-dim:rgba(255,209,102,.35);
+  --ink:#f6efdc; --muted:#b7c4ee;
   --display:'Cinzel','Times New Roman',serif;
   --thin:'Montserrat','Segoe UI',system-ui,sans-serif;
   --body:'Manrope','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--body); min-height:100vh; overflow-x:hidden}
+body{margin:0; background:#020b34; color:var(--ink); font:16px/1.55 var(--body); min-height:100vh; overflow-x:hidden}
+#bg{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
+  background:
+   radial-gradient(60% 40% at 82% 22%, rgba(0,170,255,.45) 0%, rgba(0,170,255,0) 70%),
+   radial-gradient(70% 45% at 8% 92%, rgba(20,90,255,.55) 0%, rgba(20,90,255,0) 70%),
+   linear-gradient(112deg, rgba(255,255,255,0) 52%, rgba(120,200,255,.16) 58%, rgba(255,255,255,0) 64%),
+   linear-gradient(165deg,#010620 0%,#03125a 34%,#062fc4 70%,#0a52ff 100%)}
 #sky{position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block}
 .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 18px}
 
@@ -27,7 +33,7 @@ header{text-align:center; padding:64px 0 36px}
 h1{font:300 clamp(1.7rem,8vw,3.8rem)/1.1 var(--thin); letter-spacing:.14em; margin:0; text-wrap:balance}
 .vid{
   position:relative; width:100%; max-width:760px; aspect-ratio:16/9; margin:26px auto 0; border-radius:16px; overflow:hidden;
-  border:1px solid var(--gold-dim); background:rgba(12,9,2,.78); box-shadow:0 0 26px rgba(245,185,66,.25),inset 0 0 30px rgba(245,185,66,.06);
+  border:1px solid var(--gold-dim); background:rgba(3,16,72,.72); box-shadow:0 0 26px rgba(245,185,66,.25),inset 0 0 30px rgba(245,185,66,.06);
   display:flex; align-items:center; justify-content:center;
 }
 .vid video,.vid iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:cover; background:#000}
@@ -35,7 +41,7 @@ h1{font:300 clamp(1.7rem,8vw,3.8rem)/1.1 var(--thin); letter-spacing:.14em; marg
 .vid .soon svg{display:block; margin:0 auto 8px; width:38px; height:38px; color:var(--gold); filter:drop-shadow(0 0 6px rgba(245,185,66,.8))}
 .vid .snd{
   position:absolute; right:10px; bottom:10px; z-index:2; width:44px; height:44px; border-radius:50%; border:1px solid var(--gold-dim);
-  background:rgba(0,0,0,.7); color:var(--gold); cursor:pointer; display:grid; place-items:center; padding:0;
+  background:rgba(2,10,52,.75); color:var(--gold); cursor:pointer; display:grid; place-items:center; padding:0;
 }
 .vid .snd:focus-visible{outline:2px solid #fff; outline-offset:2px}
 .welcome{font:500 clamp(1.05rem,3.6vw,1.4rem) var(--display); margin:20px 0 0; letter-spacing:.08em}
@@ -45,6 +51,13 @@ h1{font:300 clamp(1.7rem,8vw,3.8rem)/1.1 var(--thin); letter-spacing:.14em; marg
   font-weight:700; min-height:48px; color:#111; background:#fff; box-shadow:0 0 18px rgba(255,255,255,.45);
   animation:blink 2.4s ease-in-out infinite;
 }
+.ctas{display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:28px}
+.ctas .cta{margin-top:0}
+.cta.qr{
+  background:rgba(2,12,64,.85); color:var(--gold); border:1.5px solid var(--gold-2); cursor:pointer; font:700 1rem var(--body); letter-spacing:.06em;
+  text-transform:uppercase; animation:none; box-shadow:0 0 18px rgba(245,185,66,.45),inset 0 0 14px rgba(245,185,66,.12);
+}
+.cta.qr svg{flex:none}
 .cta .wa{flex:none}
 .cta:focus-visible{outline:2px solid #fff; outline-offset:3px}
 @keyframes blink{
@@ -62,7 +75,7 @@ a.rubro{text-decoration:none;color:inherit}
 .rubro{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:stretch}
 .rtitle{
   border:1px solid var(--gold-dim); border-radius:16px; padding:16px 12px; text-align:center;
-  background:rgba(12,9,2,.78); box-shadow:inset 0 0 22px rgba(245,185,66,.08),0 0 16px rgba(245,185,66,.12);
+  background:rgba(3,16,72,.72); box-shadow:inset 0 0 22px rgba(245,185,66,.08),0 0 16px rgba(245,185,66,.12);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-width:0;
 }
 .rtitle svg{width:30px; height:30px; color:var(--gold); filter:drop-shadow(0 0 6px rgba(245,185,66,.8))}
@@ -72,13 +85,13 @@ a.rubro{text-decoration:none;color:inherit}
 a.rubro:focus-visible{outline:2px solid #fff; outline-offset:3px; border-radius:16px}
 .rphoto{
   position:relative; aspect-ratio:4/3; border:1px solid var(--gold-dim); border-radius:16px; overflow:hidden; min-width:0;
-  background:rgba(12,9,2,.78); box-shadow:0 0 16px rgba(245,185,66,.14); cursor:pointer; padding:0; display:block; width:100%;
+  background:rgba(3,16,72,.72); box-shadow:0 0 16px rgba(245,185,66,.14); cursor:pointer; padding:0; display:block; width:100%;
 }
 .rphoto img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .rphoto.empty{cursor:default; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.8rem}
 
 .incl{display:flex; flex-direction:column; gap:10px; padding:0; margin:0 auto; list-style:none; max-width:520px}
-.incl li{border-left:2px solid var(--gold-2); padding:6px 14px; background:rgba(12,9,2,.55); border-radius:0 10px 10px 0; font-size:.95rem}
+.incl li{border-left:2px solid var(--gold-2); padding:6px 14px; background:rgba(3,16,72,.55); border-radius:0 10px 10px 0; font-size:.95rem}
 .incl b{color:var(--gold); display:block}
 
 /* Fotos en zigzag: una a la izquierda, otra a la derecha */
@@ -88,7 +101,7 @@ a.rubro:focus-visible{outline:2px solid #fff; outline-offset:3px; border-radius:
 @media(max-width:560px){.item{width:82%}}
 .item .ph{
   display:block; width:100%; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:16px; padding:0; cursor:pointer;
-  border:1px solid var(--gold-dim); background:rgba(12,9,2,.78); box-shadow:0 0 18px rgba(245,185,66,.16);
+  border:1px solid var(--gold-dim); background:rgba(3,16,72,.72); box-shadow:0 0 18px rgba(245,185,66,.16);
 }
 .item .ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .item h3{font:700 1.15rem var(--display); margin:12px 0 2px; letter-spacing:.04em}
@@ -99,6 +112,18 @@ footer{text-align:center; padding:34px 0 52px; color:var(--muted); font-size:.85
 
 #lb{position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; padding:18px}
 #lb.on{display:flex}
+#scanbox{position:fixed; inset:0; z-index:25; background:rgba(1,6,32,.95); display:none; align-items:center; justify-content:center; padding:18px}
+#scanbox.on{display:flex}
+#scanbox .sc{width:100%; max-width:380px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center}
+#scanbox .scm{margin:0; font-weight:700; color:var(--ink); min-height:1.5em}
+.scv{position:relative; width:100%; aspect-ratio:1; border-radius:18px; overflow:hidden; border:1.5px solid var(--gold-2); background:#000; box-shadow:0 0 26px rgba(245,185,66,.4)}
+.scv video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.scv .frame{position:absolute; inset:17%; border:3px solid var(--gold); border-radius:14px; box-shadow:0 0 0 999px rgba(0,0,0,.28),0 0 18px rgba(255,209,102,.8); pointer-events:none}
+#scanRes{width:100%; display:flex; flex-direction:column; align-items:center; gap:12px}
+#scanRes[hidden]{display:none}
+#scanTxt{margin:0; padding:10px 12px; width:100%; border-radius:12px; background:rgba(3,16,72,.8); border:1px solid var(--gold-dim); color:var(--ink); font-size:.9rem; word-break:break-all}
+#scanbox .cta{margin-top:0; text-decoration:none}
+#scanbox .cta.go{background:#fff; color:#111; border:0; animation:none; cursor:pointer; font:700 1rem var(--body)}
 #lb img{max-width:100%; max-height:86vh; border-radius:12px; box-shadow:0 0 40px rgba(245,185,66,.35)}
 
 /* Letras de oro metálico con brillo que recorre el texto */
@@ -126,6 +151,7 @@ h1,h2,.welcome,.rtitle h3,.item h3{
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -139,7 +165,10 @@ h1,h2,.welcome,.rtitle h3,.item h3{
     <div class="vid" id="vid" aria-label="Video del logo"></div>
     <p class="welcome">Bienvenido a tu menú digital</p>
     <p class="lead">Tu carta con fotos y precios, siempre a un toque de distancia. Tus clientes la abren desde el celular escaneando un código QR.</p>
-    <a class="cta" href="https://wa.me/525512342274?text=Hola%2C%20quiero%20mi%20men%C3%BA%20digital" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Ordenar mi menú digital</a>
+    <div class="ctas">
+      <button type="button" class="cta qr" id="qrBtn" aria-haspopup="dialog" aria-label="Escanear código QR con la cámara"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4"/></svg>Escanear QR</button>
+      <a class="cta" href="https://wa.me/525512342274?text=Hola%2C%20quiero%20mi%20men%C3%BA%20digital" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Ordenar mi menú digital</a>
+    </div>
   </header>
 
   <section aria-labelledby="t1">
@@ -169,6 +198,19 @@ h1,h2,.welcome,.rtitle h3,.item h3{
   </section>
 
   <footer>Ciudad de México</footer>
+</div>
+
+<div id="scanbox" role="dialog" aria-modal="true" aria-label="Escanear código QR" aria-hidden="true">
+  <div class="sc">
+    <p class="scm" id="scanMsg" aria-live="polite"></p>
+    <div class="scv" id="scanView"><video id="scanVid" muted playsinline></video><i class="frame"></i></div>
+    <div id="scanRes" hidden>
+      <p id="scanTxt"></p>
+      <a class="cta go" id="scanGo" target="_blank" rel="noopener noreferrer" hidden>Abrir enlace</a>
+      <button type="button" class="cta qr" id="scanAgain">Escanear otro</button>
+    </div>
+    <button type="button" class="cta qr" id="scanClose">Cerrar</button>
+  </div>
 </div>
 
 <div id="lb" aria-hidden="true"><img alt="Foto del menú" id="lbImg"></div>
@@ -265,7 +307,79 @@ var $ = function(id){ return document.getElementById(id); };
 function img(n, alt){ var u = FOTOS[n - 1]; if (!u) return null; var i = document.createElement('img'); i.src = u; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; return i; }
 function openLb(n, alt){ var u = FOTOS[n - 1]; if (!u) return; $('lbImg').src = u; $('lbImg').alt = alt; $('lb').classList.add('on'); }
 $('lb').addEventListener('click', function(){ $('lb').classList.remove('on'); });
-addEventListener('keydown', function(e){ if (e.key === 'Escape') $('lb').classList.remove('on'); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape'){ $('lb').classList.remove('on'); if (window.closeScan) closeScan(); } });
+
+
+/* ===== ESCANEAR QR: abre la cámara y lee el código ===== */
+var scan = { stream: null, raf: 0, running: false, busy: false, det: null, loading: false };
+function loadJsQR(){
+  if (window.jsQR || scan.loading) return; scan.loading = true;
+  var sc = document.createElement('script');
+  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js';
+  sc.onerror = function(){ scan.loading = false; if (scan.running) $('scanMsg').textContent = 'No se pudo cargar el lector. Revisa tu internet.'; };
+  document.head.appendChild(sc);
+}
+function stopScan(){
+  scan.running = false; cancelAnimationFrame(scan.raf);
+  if (scan.stream){ scan.stream.getTracks().forEach(function(t){ t.stop(); }); scan.stream = null; }
+  var v = $('scanVid'); try { v.pause(); } catch(e){} v.srcObject = null;
+}
+function closeScan(){ stopScan(); $('scanbox').classList.remove('on'); $('scanbox').setAttribute('aria-hidden', 'true'); }
+function found(txt){
+  if (!scan.running) return;
+  stopScan();
+  if (navigator.vibrate) try { navigator.vibrate(60); } catch(e){}
+  $('scanMsg').textContent = 'Código leído';
+  $('scanView').style.display = 'none';
+  $('scanTxt').textContent = txt;
+  var go = $('scanGo');
+  if (/^https?:\/\//i.test(txt)){ go.href = txt; go.hidden = false; } else { go.removeAttribute('href'); go.hidden = true; }
+  $('scanRes').hidden = false;
+}
+function startDetect(){
+  scan.running = true;
+  var v = $('scanVid'), c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+  var useBD = ('BarcodeDetector' in window);
+  if (useBD){ try { scan.det = new BarcodeDetector({ formats: ['qr_code'] }); } catch(e){ useBD = false; } }
+  if (!useBD) loadJsQR();
+  var last = 0;
+  (function tick(t){
+    if (!scan.running) return;
+    scan.raf = requestAnimationFrame(tick);
+    if (t - last < 150 || v.readyState < 2) return; last = t;
+    if (useBD){
+      if (scan.busy) return; scan.busy = true;
+      scan.det.detect(v).then(function(r){ scan.busy = false; if (r && r.length && r[0].rawValue) found(r[0].rawValue); }).catch(function(){ scan.busy = false; });
+    } else if (window.jsQR){
+      var w = v.videoWidth, h = v.videoHeight; if (!w) return;
+      var k = Math.min(1, 640 / w); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      ctx.drawImage(v, 0, 0, c.width, c.height);
+      var d = ctx.getImageData(0, 0, c.width, c.height);
+      var q = window.jsQR(d.data, c.width, c.height, { inversionAttempts: 'dontInvert' });
+      if (q && q.data) found(q.data);
+    }
+  })(0);
+}
+function openScan(){
+  var box = $('scanbox'); box.classList.add('on'); box.setAttribute('aria-hidden', 'false');
+  $('scanRes').hidden = true; $('scanView').style.display = ''; $('scanMsg').textContent = 'Abriendo cámara…';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    $('scanMsg').textContent = 'Este navegador no deja abrir la cámara desde aquí. Usa la cámara de tu celular y apunta al código.'; return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function(st){
+    if (!box.classList.contains('on')){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
+    scan.stream = st; var v = $('scanVid'); v.srcObject = st; return v.play();
+  }).then(function(){
+    if (!scan.stream) return;
+    $('scanMsg').textContent = 'Apunta la cámara al código QR'; startDetect();
+  }).catch(function(e){
+    stopScan();
+    $('scanMsg').textContent = (e && e.name === 'NotAllowedError') ? 'Permite el acceso a la cámara para poder escanear.' : 'No se pudo abrir la cámara.';
+  });
+}
+$('qrBtn').addEventListener('click', openScan);
+$('scanClose').addEventListener('click', closeScan);
+$('scanAgain').addEventListener('click', openScan);
 
 /* ===== VIDEO DEL LOGO =====
    Pega entre las comillas el enlace del video: de Firebase (termina en .mp4) o de YouTube.
@@ -320,12 +434,6 @@ PLATILLOS.forEach(function(it){
   if (it.p){ var pr = document.createElement('span'); pr.className = 'price'; pr.textContent = it.p; el.appendChild(pr); }
   $('zig').appendChild(el);
 });
-</script>
-<link rel="manifest" href="/manifest.json">
-<script>
-  if (typeof navigator.serviceWorker !== 'undefined') {
-    navigator.serviceWorker.register('pwabuilder-sw.js');
-  }
 </script>
 </body>
 </html>
