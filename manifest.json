@@ -1,0 +1,10 @@
+{
+  "name": "Menú Digital QR",
+  "short_name": "Menú QR",
+  "id": "com.tecnoavanz.menudigitalqr",
+  "description": "Menú digital para tu restaurante, estética o cualquier negocio. Muestra a tus clientes tus servicios con fotos, video, descripción y costos con un simple enlace o código QR.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1128",
+  "theme_color": "#C99221"
+}
