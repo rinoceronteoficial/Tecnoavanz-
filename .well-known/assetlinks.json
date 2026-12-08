@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.tecnoavanz.menudigitalqr",
+        "sha256_cert_fingerprints": ["9F:CF:61:7C:68:7B:AD:2E:B6:44:B6:28:28:84:AA:85:C6:40:72:DF:EF:D9:BC:C7:5F:55:D5:DD:08:B1:CA:E4"]
+      }
+    }]
